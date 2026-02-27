@@ -1,0 +1,370 @@
+/* =================================================================
+   ÉTAPE 1 : RESET CSS ET STYLES GLOBAUX
+   ================================================================= */
+
+/* Reset universel : supprime les marges par défaut des navigateurs
+   et active le modèle de boîte border-box pour tous les éléments */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* Styles globaux du body */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  background-color: hwb(0 96% 4%); /* Gris foncé pour un thème sombre */
+}
+/* =================================================================
+   ÉTAPE 2 : TYPOGRAPHIE ET COULEURS
+   ================================================================= */
+
+/* --- Titres --- */
+h1 {
+  font-size: 2.5em;
+  color: hsla(184, 45%, 74%, 0.522);              /* Blanc car dans le header vert */
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.8em;
+  color: #95b756;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E8F5E9;  /* Ligne décorative sous les h2 */
+}
+
+h3 {
+  font-size: 1.3em;
+  color: #6ac0b2;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+/* --- Liens --- */
+a {
+  color: #6ac0b2; 
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+/* --- Paragraphes --- */
+p {
+  margin-bottom: 15px;
+  color: #333333;
+}
+
+/* --- Listes --- */
+ul, ol {
+  margin-bottom: 15px;
+  padding-left: 25px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* --- Texte en gras coloré --- */
+strong {
+  color: #2E7D32;    /* Les <strong> en vert pour renforcer la palette */
+}
+
+/* --- Petit texte --- */
+small {
+  font-size: 0.85em;
+  color: #777777;
+}
+/* =================================================================
+   ÉTAPE 3 : HEADER ET NAVIGATION
+   ================================================================= */
+
+header {
+  background-color: #2E7D32;           /* Fond vert foncé */
+  color: white;
+  text-align: center;                  /* Centre tout le texte */
+  padding: 40px 20px;                  /* 40px haut/bas, 20px gauche/droite */
+}
+
+/* Titre principal */
+header h1 {
+  color: white;
+  font-size: 2.5em;
+  margin-bottom: 5px;
+  letter-spacing: 1px;                 /* Léger espacement entre lettres */
+}
+
+/* Sous-titre (sélecteur enfant direct >) */
+header > p {
+  font-size: 1.2em;
+  font-style: italic;
+  color: #E8F5E9;                      /* Vert très clair */
+  margin-bottom: 20px;
+}
+nav li {
+  display: inline-block;               /* Affiche les éléments de navigation en ligne */
+  margin: 0 15px; 
+  list-style: none;                    /* Espacement horizontal entre les liens */
+}
+/* --- Navigation --- */
+nav ul {
+  list-style: none;              /* Supprime les puces */
+  padding: 0;
+  margin-top: 20px;
+}
+
+nav li {
+  display: inline-block;         /* Éléments CÔTE À CÔTE */
+  margin: 0 15px;
+}
+
+nav a {
+  color: white;
+  font-weight: bold;
+  padding: 8px 15px;             /* Zone cliquable plus grande */
+  border-radius: 4px;            /* Coins arrondis */
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);  /* Blanc 20% opacité */
+  text-decoration: none;
+  color: white;
+}
+/* =================================================================
+   ÉTAPE 4 : SECTIONS DE CONTENU
+   ================================================================= */
+
+/* Style commun à toutes les sections */
+section {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;               /* CENTRAGE HORIZONTAL */
+}
+
+/* Alternance de fonds pour les sections (bonus) */
+section:nth-child(even) {
+  background-color: #F9F9F9;
+}
+/* Image de profil ronde */
+#a-propos img {
+  border-radius: 50%;            /* CERCLE PARFAIT */
+  border: 4px solid hsl(64, 20%, 68%);     /* Cadre vert */
+  display: block;                /* Block pour pouvoir centrer */
+  margin: 0 auto 20px auto;     /* Centré horizontalement */
+  object-fit: cover;             /* Remplit sans déformer */
+  width: 200px;
+  height: 200px;                 /* Carré = cercle avec 50% */
+}
+/* Articles (catégories de compétences) */
+#competences article {
+  background-color: #F5F5F5;           /* Fond gris très clair */
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #2E7D32;      /* Accent vert à gauche */
+  border-radius: 4px;
+  transition: box-shadow 0.3s ease;    /* Transition (bonus) */
+}
+
+/* Effet au survol (bonus) */
+#competences article:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);  /* Ombre portée */
+}/* Éléments de timeline */
+#parcours li {
+  padding: 10px 0;
+  border-bottom: 1px solid #E0E0E0;   /* Séparateur entre éléments */
+}
+#parcours li:last-child {
+  border-bottom: none;                 /* Pas de bordure sur le dernier */
+}
+/* =================================================================
+   ÉTAPE 5 : FORMULAIRE DE CONTACT
+   ================================================================= */
+
+/* Conteneur du formulaire */
+form {
+  max-width: 600px;
+  margin: 20px auto;            /* Centré */
+}
+
+/* Groupes de champs */
+form div {
+  margin-bottom: 18px;
+}
+
+/* Labels */
+label {
+  display: block;               /* Un label par ligne */
+  font-weight: bold;
+  margin-bottom: 5px;
+  margin-top: 15px;
+  color: #333333;
+}
+
+/* Astérisque obligatoire */
+abbr[title] {
+  color: #D32F2F;               /* Rouge */
+  text-decoration: none;
+  cursor: help;
+}
+/* Champs de saisie */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;                  /* Pleine largeur */
+  padding: 10px 12px;           /* Espace intérieur */
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: inherit;         /* Même police que le body */
+  color: #333333;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet focus : quand l'utilisateur clique dans un champ */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #2E7D32;        /* Bordure verte */
+  outline: none;                /* Supprime le contour bleu par défaut */
+  box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);  /* Halo vert */
+}
+
+/* Placeholder en italique gris */
+::placeholder {
+  color: #AAAAAA;
+  font-style: italic;
+}
+/* Bouton Envoyer */
+button[type="submit"] {
+  background-color: #2E7D32;
+  color: white;
+  padding: 12px 30px;
+  border: none;                /* Supprime la bordure par défaut */
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;             /* Main au survol */
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #1B5E20;   /* Plus foncé au survol */
+}
+
+/* Bouton Réinitialiser */
+button[type="reset"] {
+  background-color: #757575;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  margin-left: 10px;
+}
+
+button[type="reset"]:hover {
+  background-color: #616161;
+}
+/* Checkboxes */
+input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: #2E7D32;       /* Couleur verte pour la coche */
+}
+
+/* Label à côté d'une checkbox (inline, pas block) */
+input[type="checkbox"] + label {
+  display: inline;             /* Reste à côté de la checkbox */
+  font-weight: normal;
+  margin-top: 0;
+}
+/* =================================================================
+   ÉTAPE 6 : FOOTER
+   ================================================================= */
+
+footer {
+  background-color: #333333;    /* Fond sombre */
+  color: #CCCCCC;               /* Texte gris clair */
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;             /* Espace avant le footer */
+}
+
+footer p {
+  color: #CCCCCC;
+  margin-bottom: 10px;
+}
+
+footer a {
+  color: #81C784;               /* Vert clair pour les liens */
+}
+
+footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+/* =================================================================
+   ÉTAPE 7 : AJUSTEMENTS ET AMÉLIORATIONS
+   ================================================================= */
+
+/* Section Contact : liens réseaux sociaux */
+#contact article {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #F5F5F5;
+  border-radius: 4px;
+}
+
+#contact article ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#contact article li {
+  padding: 8px 0;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+#contact article li:last-child {
+  border-bottom: none;
+}
+
+/* Aside (coordonnées) */
+aside {
+  margin-top: 30px;
+  padding: 25px;
+  background-color: #E8F5E9;    /* Fond vert très clair */
+  border-radius: 8px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+address {
+  font-style: normal;           /* Supprime l'italique par défaut */
+  line-height: 1.8;
+}
+/* --- BONUS : Ombres portées --- */
+#competences article,
+#contact article {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* --- BONUS : Sélection de texte personnalisée --- */
+::selection {
+  background-color: #2E7D32;
+  color: white;
+}
+
+/* --- BONUS : Scroll fluide pour les ancres --- */
+html {
+  scroll-behavior: smooth;
+}
